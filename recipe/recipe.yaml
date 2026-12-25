@@ -39,6 +39,10 @@ requirements:
     - python-graphviz
     # from pytorch[pymoo]
     - pymoo
+  # From numpyro 0.21.0
+  run_constraints:
+    - jaxlib >=0.7.0
+    - jax >=0.7.0
 
 tests:
   - python:
