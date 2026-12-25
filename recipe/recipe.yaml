@@ -3,7 +3,6 @@ schema_version: 1
 context:
   name: ax-platform
   version: "1.4.0"
-  python_min: "3.11"
 
 package:
   name: ${{ name|lower }}
@@ -27,7 +26,7 @@ requirements:
     - wheel
   run:
     - python >=${{ python_min }}
-    - botorch <0.18.2dev9999,>=0.18.1
+    - botorch >=0.19.0,<0.19.1dev9999
     - jinja2
     - pandas
     - scipy
@@ -40,16 +39,15 @@ requirements:
     - python-graphviz
     # from pytorch[pymoo]
     - pymoo
-  run_constraints:
-    - jaxlib >=0.7.0
-    - jax >=0.7.0
 
 tests:
   - python:
       imports:
         - ax
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
 
 about:
   summary: Adaptive Experimentation
